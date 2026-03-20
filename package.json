@@ -7,6 +7,9 @@
     "start": "node app.js"
   },
   "dependencies": {
-    "express": "^4.22.1"
+    "bcryptjs": "^3.0.3",
+    "express": "^4.22.1",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.20.0"
   }
 }
