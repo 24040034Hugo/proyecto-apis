@@ -1,29 +1,19 @@
-// Navegación entre secciones
-const links = document.querySelectorAll('nav a');
-const secciones = document.querySelectorAll('.seccion');
+// Navegación del dashboard (sidebar)
+document.addEventListener('DOMContentLoaded', () => {
+  const links    = document.querySelectorAll('.sb-link');
+  const secciones = document.querySelectorAll('.sec');
 
-links.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = link.dataset.seccion;
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = link.dataset.seccion;
 
-    links.forEach(l => l.classList.remove('active'));
-    link.classList.add('active');
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
 
-    secciones.forEach(s => s.classList.remove('activa'));
-    const seccion = document.getElementById(target);
-    if (seccion) seccion.classList.add('activa');
-
-    // Inicializar mapa solo cuando se abre por primera vez
-    if (target === 'geo' && !window._mapInited) {
-      initGeo();
-      window._mapInited = true;
-    }
+      secciones.forEach(s => s.classList.remove('activa'));
+      const sec = document.getElementById(target);
+      if (sec) sec.classList.add('activa');
+    });
   });
-});
-
-// Inicializar mapa al cargar (sección activa por defecto)
-window.addEventListener('load', () => {
-  initGeo();
-  window._mapInited = true;
 });
