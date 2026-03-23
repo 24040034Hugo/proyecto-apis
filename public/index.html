@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar APIs</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="#" class="active" data-seccion="geo">Geo</a>
+    <a href="#" data-seccion="redes">R. Social</a>
+    <a href="#" data-seccion="ecomm">Ecomm</a>
+    <a href="#" data-seccion="msj">Registros</a>
+    <a href="#" data-seccion="notis">Notify</a>
+    <a href="#" data-seccion="streaming">Streaming</a>
+  </nav>
+
+  <!--     SECCIÓN 1: GEO   -->
+  <section id="geo" class="seccion activa">
+
+    <h1 class="titulo">Geolocalización</h1>
+
+    <main class="contenedor">
+
+      <section class="mapa">
+        <div id="map"></div>
+      </section>
+
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            La API de geolocalización permite mostrar ubicaciones en un mapa interactivo,
+            facilitando la visualización de coordenadas en tiempo real.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            Se utiliza la librería Leaflet junto con mapas de OpenStreetMap para renderizar
+            el mapa sin necesidad de claves API.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Permite ubicar direcciones, negocios o usuarios, siendo clave en apps de
+            transporte, delivery y servicios basados en ubicación.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!-- SECCIÓN 2: REDES SOCIALES       -->
+  <section id="redes" class="seccion">
+
+    <h1 class="titulo">Redes Sociales</h1>
+
+    <main class="contenedor" id="seccion-redes">
+
+      <!-- Buscador + perfil -->
+      <section class="perfil-panel">
+
+        <div class="buscador">
+          <input
+            type="text"
+            id="github-input"
+            placeholder="Escribe un usuario de GitHub..."
+            autocomplete="off"
+          />
+          <button id="github-btn">Buscar</button>
+        </div>
+
+        <div class="perfil-card" id="perfil-card" style="display:none;">
+            <div class="perfil-header">
+                <img id="perfil-avatar" src="" alt="Avatar"/>
+                <div class="perfil-info">
+                    <h2 id="perfil-nombre"></h2>
+                    <span id="perfil-username"></span>
+                    <p id="perfil-bio"></p>
+                </div>
+            </div>
+
+            <div class="perfil-stats">
+                <div class="stat">
+                    <span class="stat-num" id="stat-repos"></span>
+                    <span class="stat-label">Repositorios</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" id="stat-followers"></span>
+                    <span class="stat-label">Seguidores</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" id="stat-following"></span>
+                    <span class="stat-label">Siguiendo</span>
+                </div>
+            </div>
+            <a class="perfil-link" id="perfil-link" href="#" target="_blank">
+                Ver en GitHub
+            </a>
+        </div>
+
+        <p class="perfil-error" id="perfil-error" style="display:none;">
+          Usuario no encontrado. Intenta con otro nombre.
+        </p>
+
+      </section>
+
+      <!-- Cards informativas -->
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            Conecta con la API pública de GitHub para obtener información
+            de cualquier perfil: nombre, bio, avatar y estadísticas sociales.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            La REST API de GitHub (<code>api.github.com/users/{username}</code>)
+            no requiere API key para datos públicos y devuelve JSON directamente.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Integrar perfiles sociales en apps, mostrar credenciales de
+            desarrolladores, entre otras cosas más.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!--  SECCIÓN 3: E-COMMERCE   -->
+
+  <section id="ecomm" class="seccion">
+
+    <h1 class="titulo">E-commerce</h1>
+
+    <main class="contenedor">
+
+      <section class="ecomm-panel">
+
+        <div class="buscador">
+          <input
+            type="text"
+            id="ecomm-input"
+            placeholder="Buscar producto... (ej: jacket, gold, laptop)"
+            autocomplete="off"
+          />
+          <button id="ecomm-btn">Buscar</button>
+        </div>
+
+        <div id="ecomm-loading" style="display:none;">
+          <p class="ecomm-msg">Cargando productos...</p>
+        </div>
+
+        <div id="ecomm-grid" class="ecomm-grid"></div>
+
+        <p class="ecomm-error" id="ecomm-error" style="display:none;">
+          No se encontraron productos. Intenta con otro término.
+        </p>
+
+      </section>
+
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            Muestra productos reales con imagen, precio y rating.
+            Permite buscar por nombre o categoría al instante.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            Fake Store API (<code>fakestoreapi.com</code>), pública y
+            sin API key. Devuelve JSON con productos listos para usar.
+          </p>
+        </article>
+
+        <article class="card wide">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Prototipar tiendas online, practicar consumo de APIs REST
+            y construir catálogos de productos sin necesidad de
+            backend propio ni base de datos.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!--SECCIÓN 4: bd / REGISTROS-->
+  <section id="msj" class="seccion">
+
+    <h1 class="titulo">BD: Supabase</h1>
+
+    <main class="contenedor">
+
+      <!-- Formulario + lista -->
+      <section class="msj-panel">
+
+        <!-- Formulario de registro -->
+        <form id="msj-form" class="msj-form">
+          <h2 class="msj-subtitulo">Nuevo Registro</h2>
+
+          <div class="msj-campo">
+            <label for="msj-nombre">Nombre</label>
+            <input
+              type="text"
+              id="msj-nombre"
+              placeholder="Ej: Juan Pérez"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="msj-campo">
+            <label for="msj-carrera">Carrera</label>
+            <input
+              type="text"
+              id="msj-carrera"
+              placeholder="Ej: Ingeniería en Sistemas"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button type="submit" class="msj-btn">Registrar</button>
+
+          <p class="msj-success" id="msj-success" style="display:none;">
+            ✓ Registro guardado correctamente.
+          </p>
+          <p class="msj-error" id="msj-error" style="display:none;"></p>
+        </form>
+
+        <!-- Lista de registros -->
+        <div class="msj-lista-wrap">
+          <h2 class="msj-subtitulo">Registros recientes</h2>
+          <div id="msj-lista" class="msj-lista"></div>
+        </div>
+
+      </section>
+
+      <!-- Cards informativas -->
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            Registra nombres y carreras en una base de datos en la nube
+            y los muestra en tiempo real sin recargar la página.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            Supabase como base de datos PostgreSQL en la nube con su
+            SDK de JavaScript para INSERT y SELECT directo.
+          </p>
+        </article>
+
+        <article class="card wide">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Persistir datos de usuarios sin backend propio. Supabase
+            reemplaza a MySQL/phpMyAdmin pero en la nube, ideal para
+            apps web modernas con datos en tiempo real.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!--  SECCIÓN 5: NOTIFICACIONES-->
+  <section id="notis" class="seccion">
+
+    <h1 class="titulo">Notificaciones</h1>
+
+    <main class="contenedor">
+
+      <section class="notis-panel">
+
+        <form id="notis-form" class="notis-form">
+          <h2 class="notis-subtitulo">Enviar Correo</h2>
+
+          <div class="notis-campo">
+            <label for="notis-to">Destinatario</label>
+            <input
+              type="email"
+              id="notis-to"
+              placeholder="correo@ejemplo.com"
+              required
+            />
+          </div>
+
+          <div class="notis-campo">
+            <label for="notis-subject">Asunto</label>
+            <input
+              type="text"
+              id="notis-subject"
+              placeholder="Asunto del correo"
+              required
+            />
+          </div>
+
+          <div class="notis-campo">
+            <label for="notis-message">Mensaje</label>
+            <textarea
+              id="notis-message"
+              placeholder="Escribe tu mensaje aquí..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="notis-btn" id="notis-btn">
+            Enviar Correo
+          </button>
+
+          <p class="notis-success" id="notis-success" style="display:none;">
+            ✓ Correo enviado correctamente.
+          </p>
+          <p class="notis-error" id="notis-error" style="display:none;">
+            Error al enviar. Verifica los datos e intenta de nuevo.
+          </p>
+
+        </form>
+
+      </section>
+
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            Envía correos reales a cualquier destinatario desde
+            el formulario usando Resend como servicio de entrega.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            Resend API desde Express como proxy. 100 correos
+            diarios gratis sin restricción de destinatario.
+          </p>
+        </article>
+
+        <article class="card wide">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Enviar notificaciones, confirmaciones o alertas a
+            cualquier correo desde una app web, sin configurar
+            SMTP ni servidor de correo propio.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!-- SECCIÓN 6: STREAMING (Deezer) -->
+  <section id="streaming" class="seccion">
+
+    <h1 class="titulo">Streaming</h1>
+
+    <main class="contenedor">
+
+      <section class="stream-panel">
+
+        <div class="buscador">
+          <input
+            type="text"
+            id="stream-input"
+            placeholder="Buscar canción o artista en Deezer..."
+            autocomplete="off"
+          />
+          <button id="stream-btn">Buscar</button>
+        </div>
+
+        <!-- Reproductor activo -->
+        <div class="stream-player" id="stream-player" style="display:none;">
+          <img id="player-img" src="" alt="Cover" />
+          <div class="player-data">
+            <div class="player-controles">
+              <button class="ctrl-btn" id="ctrl-prev">⏮</button>
+              <button class="ctrl-btn" id="ctrl-play">⏸</button>
+              <button class="ctrl-btn" id="ctrl-next">⏭</button>
+            </div>
+            <p class="player-title" id="player-title"></p>
+            <p class="player-artist" id="player-artist"></p>
+            <div class="player-bar">
+              <div class="player-fill" id="player-fill"></div>
+            </div>
+            <div class="player-tiempo">
+              <span id="player-current">0:00</span>
+              <span>0:30</span>
+            </div>
+          </div>
+          <audio id="player-audio"></audio>
+        </div>
+
+        <!-- Grid de canciones -->
+        <div id="stream-grid" class="stream-grid"></div>
+
+        <p class="stream-error" id="stream-error" style="display:none;">
+          No se encontraron resultados. Intenta con otro término.
+        </p>
+
+      </section>
+
+      <!-- Cards informativas -->
+      <section class="cards">
+
+        <article class="card">
+          <h3>¿Qué hace?</h3>
+          <p>
+            Busca canciones reales en Deezer y reproduce previews
+            de 30 segundos directo en el dashboard.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>¿Qué usamos?</h3>
+          <p>
+            API pública de Deezer (<code>/search?q=...</code>) sin
+            API key. Audio nativo del navegador con controles JS.
+          </p>
+        </article>
+
+        <article class="card wide">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Integrar música en apps, explorar catálogos de canciones
+            o construir reproductores personalizados con datos
+            reales de una plataforma de streaming.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+  </section>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="main.js"></script>
+  <script src="js/redes.js"></script>
+  <script src="js/ecomm.js"></script>
+  <script type="module" src="js/registrar.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/animaciones.js"></script>
+  <script src="js/streaming.js"></script>
+
+</body>
+</html>
